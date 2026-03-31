@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="kt_3_7_TaskManager.Pages.TaskDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:kt_3_7_TaskManager.ViewModels"
+    x:DataType="vm:TaskDetailViewModel"
+    Title="{Binding PageTitle}"
+    BackgroundColor="#F7F7F7">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Button
+                Text="Назад"
+                Command="{Binding BackCommand}"
+                HorizontalOptions="Start"
+                BackgroundColor="#DDDDDD"
+                TextColor="Black" />
+
+            <Label
+                Text="{Binding PageTitle}"
+                FontSize="28"
+                FontAttributes="Bold" />
+
+            <Label Text="Название" FontAttributes="Bold" />
+            <Entry
+                Placeholder="Введите название задачи"
+                Text="{Binding CurrentTask.Title}" />
+
+            <Label Text="Описание" FontAttributes="Bold" />
+            <Editor
+                AutoSize="TextChanges"
+                HeightRequest="120"
+                Placeholder="Введите описание"
+                Text="{Binding CurrentTask.Description}" />
+
+            <Label Text="Срок выполнения" FontAttributes="Bold" />
+            <DatePicker
+                Date="{Binding CurrentTask.DueDate}" />
+
+            <Label Text="Приоритет" FontAttributes="Bold" />
+            <Picker
+                Title="Выберите приоритет"
+                ItemsSource="{Binding PriorityOptions}"
+                SelectedItem="{Binding SelectedPriority}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Label
+                    Text="Выполнено"
+                    VerticalOptions="Center" />
+                <Switch
+                    IsToggled="{Binding CurrentTask.IsCompleted}" />
+            </HorizontalStackLayout>
+
+            <Button
+                Text="Переключить статус"
+                Command="{Binding ToggleStatusCommand}"
+                BackgroundColor="#888888"
+                TextColor="White"
+                CornerRadius="14" />
+
+            <Button
+                Text="Сохранить"
+                Command="{Binding SaveCommand}"
+                BackgroundColor="#2EAD62"
+                TextColor="White"
+                CornerRadius="14"
+                HeightRequest="48" />
+
+            <Button
+                Text="Удалить"
+                Command="{Binding DeleteCommand}"
+                IsVisible="{Binding CanDelete}"
+                BackgroundColor="#D9534F"
+                TextColor="White"
+                CornerRadius="14"
+                HeightRequest="48" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

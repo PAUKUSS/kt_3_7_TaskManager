@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="kt_3_7_TaskManager.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:kt_3_7_TaskManager.Pages"
+    FlyoutBehavior="Disabled"
+    Title="Task Manager">
+
+    <ShellContent
+        Title="Задачи"
+        Route="TaskListPage"
+        ContentTemplate="{DataTemplate pages:TaskListPage}" />
+</Shell>
